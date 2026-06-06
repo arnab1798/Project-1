@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arnab ❤️ Priya</title>
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fad0c4);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+.card{
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+width:90%;
+max-width:500px;
+text-align:center;
+}
+h1,h2{color:#ff4d6d;}
+button{
+padding:12px 24px;
+border:none;
+border-radius:12px;
+font-size:18px;
+cursor:pointer;
+margin:8px;
+}
+.yes{background:#4CAF50;color:white;}
+.no{background:#ff4d4d;color:white;position:absolute;}
+input[type=date]{padding:10px;font-size:16px;}
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 8s linear infinite;
+opacity:.7;
+}
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-120px);}
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="p1">
+<h1>Priya ❤️</h1>
+<h2>Will you go on a date with me?</h2>
+<button class="yes" onclick="nextPage('p2')">Yes 😊</button>
+<button id="noBtn" class="no">No 😢</button>
+</div>
+
+<div class="card" id="p2" style="display:none">
+<h2>One more question... 🥰</h2>
+<p>Do you promise to smile when Arnab tells a bad joke?</p>
+<button class="yes" onclick="nextPage('p3')">Of course 😄</button>
+</div>
+
+<div class="card" id="p3" style="display:none">
+<h2>And another one... ❤️</h2>
+<p>Would you like endless coffee, walks and memories together?</p>
+<button class="yes" onclick="nextPage('p4')">Absolutely ☕</button>
+</div>
+
+<div class="card" id="p4" style="display:none">
+<h2>Pick our first date 💕</h2>
+<input type="date" id="datePick"><br><br>
+<button class="yes" onclick="nextPage('p5')">Continue</button>
+</div>
+
+<div class="card" id="p5" style="display:none">
+<h1>Yay Priya! 🎉</h1>
+<p id="finalMsg"></p>
+<p>
+Looking forward to creating beautiful memories together.<br>
+— Arnab ❤️
+</p>
+</div>
+
+<script>
+function nextPage(next){
+document.querySelectorAll('.card').forEach(x=>x.style.display='none');
+document.getElementById(next).style.display='block';
+
+if(next==='p5'){
+let d=document.getElementById('datePick').value;
+if(!d) d='our special day';
+document.getElementById('finalMsg').innerHTML =
+'Our date is set for <b>'+d+'</b> 💖';
+}
+}
+
+const noBtn=document.getElementById('noBtn');
+function move(){
+const x=Math.random()*(window.innerWidth-120);
+const y=Math.random()*(window.innerHeight-60);
+noBtn.style.left=x+'px';
+noBtn.style.top=y+'px';
+}
+noBtn.addEventListener('mouseover',move);
+noBtn.addEventListener('touchstart',move);
+
+for(let i=0;i<20;i++){
+const h=document.createElement('div');
+h.className='heart';
+h.innerHTML='❤️';
+h.style.left=Math.random()*100+'vw';
+h.style.animationDelay=Math.random()*8+'s';
+document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
